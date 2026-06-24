@@ -1,0 +1,42 @@
+paths:
+  cleaned_data_dir: data
+  output_dir: results/regression_chemate_mean_cv20
+
+models:
+  CheMatE-v0: SchwallerGroup/CheMatE-v0
+
+eval:
+  n_folds: 20
+  batch_size: 32
+  max_length: 512
+  device: auto
+
+metrics:
+  regression: r2
+  classification: balanced_accuracy
+
+# exact regression datasets evaluated in the paper (cv20)
+evaluated_datasets:
+  - "AFLOW Band Gap (eV)"
+  - "ASAP ADMET - LogD"
+  - "ASAP ADMET - MDR1-MDCKII"
+  - "ASAP ADMET - MLM"
+  - "Biogen ADME - HLM CLint"
+  - "Biogen ADME - MDR1-MDCK ER"
+  - "Caco2 Permeability"
+  - "Carbondioxide Adsorption"
+  - "ESOL"
+  - "Free E. cyclo"
+  - "FreeSolv"
+  - "LD50 (Zhu)"
+  - "Lipophilicity"
+  - "Lipophilicity (AZ)"
+  - "MP tryg."
+  - "Monomer Densities"
+  - "Monomer Ecoh"
+  - "Monomer Tg"
+  - "QM9 (gap)"
+  - "QM9 (zpve)"
+  - "TextEdge Band Gap (eV)"
+  - "TextEdge Volume (log A3)"
+  - "Thermal Desalination 2"

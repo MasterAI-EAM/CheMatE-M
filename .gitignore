@@ -1,0 +1,57 @@
+# Directories
+logs/
+datasets/
+data/
+!src/contrastive_training/data/
+# local throwaway smoke tests, never published
+dummy_tests/
+
+# Archive folders (old prototypes, not for publication)
+**/archive/
+**/scrips/
+**/batching_methods/
+**/results/
+**/data_preparation/
+**/archive/
+**/subset_preparation/
+**/cleaned_data/
+**/paper/
+**/scripts/
+**/.claude/
+
+# post_processing/: track the scripts, ignore their generated artifacts + raw inputs
+src/evaluation/post_processing/outputs/
+src/evaluation/post_processing/data/
+
+# Generated / cache
+__pycache__/
+*.egg-info/
+*.pyc
+*.pyo
+
+# Files by Extension/Pattern
+*.csv
+*.ipynb
+*.arrow
+
+# Local git recovery backup (corrupt object store set aside during repair)
+.git.corrupt/
+**/.git.corrupt/**
+.venv/
+.vscode/
+data_backup/
+scripts/
+
+# local debug utility, not part of the published pipeline
+src/encoder_training/training/debug_logger.py
+
+# Core dumps
+core_*
+test_*.slurm
+test_*.py
+create_contrastive_venv.slurm
+install_deps.slurm
+*.tex
+**/dataset_builder_call.py
+# Internal dev notes
+MEMORY.md

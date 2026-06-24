@@ -1,0 +1,21 @@
+{
+  "total_tokens": 600000000,
+  "text_column": "text",
+  "sources": [
+    {
+      "name": "fineweb",
+      "path": "/path/to/CEMB_600M_Tokens/FineWeb",
+      "proportion": 0.0
+    },
+    {
+      "name": "chempile",
+      "path": "/path/to/CEMB_600M_Tokens/ChemPile",
+      "proportion": 0.0
+    },
+    {
+      "name": "procedures",
+      "path": "/path/to/CEMB_600M_Tokens/Procedures",
+      "proportion": 1.0
+    }
+  ]
+}

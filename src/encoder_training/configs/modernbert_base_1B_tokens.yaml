@@ -1,0 +1,29 @@
+model_path: answerdotai/ModernBERT-base
+num_epochs: 3
+learning_rate: 5.0e-5
+
+data:
+  data_dirs:
+    - /path/to/CEMB_1B_Tokens # point this at your tokenized CEMB corpus
+  text_column: text_annotated_v1
+  folder_limit: null # load all
+  tokens_per_sample: 7168
+  cache_size: 2
+
+batching:
+  batch_size: 8
+  num_workers: 12
+  gradient_accumulation_steps: 1
+  determinism_variant: 2
+  permute_n_bins: 100
+  max_padded_tokens: 60000
+  max_batch_cost: 500000000
+  batch_cost_method: squared
+  max_tokens: -1
+
+slurm:
+  nodes: 4
+  gpus_per_node: 4
+  cpus_per_task: 72
+  time: "12:00:00"
+  partition: normal
