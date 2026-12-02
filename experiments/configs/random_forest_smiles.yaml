@@ -1,0 +1,33 @@
+# config.yaml
+
+run_settings:
+  experiment_name: "RandomForest_Surrogate_on_MoleculeNet"
+  task_type: "classification"
+  n_experiments: 5
+
+embedding_models:
+  - path: "/path/to/your/ChemBERT-Base"
+    title: "ChemBERT-Base"
+  - path: "/path/to/your/SciBERT"
+    title: "SciBERT"
+
+datasets_to_load:
+  - "BBBP"
+  - "BACE"
+  - "HIV"
+
+surrogate_model:
+  name: "RandomForest" 
+  params:
+    n_estimators: 100
+    n_jobs: -1
+    random_state: 42 
+
+wandb:
+  log_results: true
+  project: "chembedder-surrogate-training"
+  entity: "your-wandb-username"
+  log_visualizations: true 
+  # For classification: "confusion_matrix", "pr_curve"
+  # For regression: "prediction_scatter"
+  visualizations_to_log: ["confusion_matrix"]

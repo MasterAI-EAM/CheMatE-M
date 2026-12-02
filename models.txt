@@ -1,0 +1,12 @@
+bert-base-uncased | BERT
+DeepChem/ChemBERTa-77M-MLM | ChemBERTa-MLM
+DeepChem/ChemBERTa-77M-MTR | ChemBERTa-MTR
+ibm-research/MoLFormer-XL-both-10pct | MoLFormer
+allenai/scibert_scivocab_uncased | SciBERT_uncased
+allenai/scibert_scivocab_cased | SciBERT_cased
+answerdotai/ModernBERT-base | ModernBERT
+/home/david/modernbert_chemistry/fineweb/fine-web-modernbert-base-8192-multi-tok-new-procedure-60-epochs-notags | CheModernBERT
+/home/david/modernbert_chemistry/fineweb/chembed-10k-molt5-matryoshka-3epochs | Matryoshka-chembed_10k_MoLT5
+/home/david/modernbert_chemistry/fineweb/matryoshka-chembed-1M-moltextnet | Matryoshka-chembed_1M_moltextnet
+/home/david/modernbert_chemistry/fineweb/matryoshka-chembed-10k-moltextnet | Matryoshka-chembed_10k_moltextnet
+/home/david/modernbert_chemistry/fineweb/matryoshka-chembed-100k-moltextnet | Matryoshka-chembed_100k_moltextnet

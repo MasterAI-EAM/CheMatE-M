@@ -55,3 +55,6 @@ install_deps.slurm
 **/dataset_builder_call.py
 # Internal dev notes
 MEMORY.md
+
+# macOS
+.DS_Store
