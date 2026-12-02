@@ -1,0 +1,4 @@
+# key	records_rel	benchmark	task	left_label	right_label	paper_pools
+textedge	textedge	LLM-Prop/TextEdge	LLM-Prop/TextEdge-test	mat2seq	description	false
+matbind_disjoint	matbind_disjoint	MatBind	MatBind-TextEdge-train-ID-disjoint	mat2seq	description	false
+matbind_full	matbind_full	MatBind	MatBind-full-released	mat2seq	description	false

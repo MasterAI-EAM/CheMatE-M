@@ -1,0 +1,2 @@
+# task_key	records_rel	benchmark	task	left_label	right_label	paper_pools
+clac_mp_full	clac_mp	CLaC	CLaC-MP-full-released	mat2seq	narrative	true

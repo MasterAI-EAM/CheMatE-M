@@ -1,0 +1,9 @@
+# Installed into an ARM64 venv layered over the NGC PyTorch 25.06 container.
+# Torch, CUDA, NCCL, FlashAttention and their compiled dependencies come from
+# the container and must not be reinstalled by pip.
+transformers==4.53.2
+datasets==3.6.0
+accelerate==1.8.1
+wandb==0.21.0
+scikit-learn==1.7.0
+sentencepiece==0.2.0

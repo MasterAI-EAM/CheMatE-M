@@ -1,0 +1,72 @@
+input_representation: mat2seq_official_v1
+benchmark_setting: seeded_tukey_expanded16_common512_linear_probe
+truncation_policy: deterministic_prefix_512_all_models
+allow_truncation: true
+paths:
+  output_dir: /scratch/pawsey1302/agndm/CheModernBERT_outputs/matbench_seeded_tukey_primary_20260812
+  compact_cache_dir: /scratch/pawsey1302/agndm/CheModernBERT/data/matbench_text_cache
+models:
+  modernbert_base: /software/projects/pawsey1302/agndm/models/answerdotai-ModernBERT-base-8949b909
+  mlm100_only: /scratch/pawsey1302/agndm/CheModernBERT_outputs/models_big_training/pes2o_materials_mlm_46325844/final_model
+  mlm100_align_epoch3: /scratch/pawsey1302/agndm/CheModernBERT_outputs/orb_clip_alignment_inf_omat_v1_epoch3/mlm_epoch100/checkpoints/alignment_epoch_3.00/hf_backbone
+  textedge_pfcl: /scratch/pawsey1302/agndm/CheModernBERT/outputs/textedge_projection_free_clip_final2158_orb3_20260807/Mat2Seq-MLM-final2158-ORBCLIP-align3/hf_backbone
+  matbert_base_uncased: /software/projects/pawsey1302/agndm/models/lbnlp-MatBERT-base-uncased
+  scibert_scivocab_uncased: /software/projects/pawsey1302/agndm/models/allenai-scibert_scivocab_uncased
+  gte_modernbert_base: /software/projects/pawsey1302/agndm/models/Alibaba-NLP-gte-modernbert-base-e7f32e3c
+  bge_base_en_v1_5: /software/projects/pawsey1302/agndm/models/BAAI-bge-base-en-v1.5
+  e5_base_v2: /software/projects/pawsey1302/agndm/models/intfloat-e5-base-v2
+  gte_base_en_v1_5: /software/projects/pawsey1302/agndm/models/Alibaba-NLP-gte-base-en-v1.5
+  nomic_embed_text_v1_5: /software/projects/pawsey1302/agndm/models/nomic-ai-nomic-embed-text-v1.5
+  scincl: /software/projects/pawsey1302/agndm/models/malteos-scincl
+  specter2_proximity: /software/projects/pawsey1302/agndm/models/allenai-specter2-base
+  matscibert: /software/projects/pawsey1302/agndm/models/m3rg-iitd-matscibert-ced9d8f5
+  materialsbert: /software/projects/pawsey1302/agndm/models/pranav-s-MaterialsBERT-8a7378e9
+  lfm25_encoder_230m: /software/projects/pawsey1302/agndm/models/LiquidAI-LFM2.5-Encoder-230M-0b649ad0
+model_tokenizers:
+  modernbert_base: /software/projects/pawsey1302/agndm/models/answerdotai-ModernBERT-base-8949b909
+  mlm100_only: /software/projects/pawsey1302/agndm/models/answerdotai-ModernBERT-base-8949b909
+  mlm100_align_epoch3: /software/projects/pawsey1302/agndm/models/answerdotai-ModernBERT-base-8949b909
+  textedge_pfcl: /software/projects/pawsey1302/agndm/models/answerdotai-ModernBERT-base-8949b909
+  matbert_base_uncased: /software/projects/pawsey1302/agndm/models/lbnlp-MatBERT-base-uncased
+  scibert_scivocab_uncased: /software/projects/pawsey1302/agndm/models/allenai-scibert_scivocab_uncased
+  gte_modernbert_base: /software/projects/pawsey1302/agndm/models/Alibaba-NLP-gte-modernbert-base-e7f32e3c
+  bge_base_en_v1_5: /software/projects/pawsey1302/agndm/models/BAAI-bge-base-en-v1.5
+  e5_base_v2: /software/projects/pawsey1302/agndm/models/intfloat-e5-base-v2
+  gte_base_en_v1_5: /software/projects/pawsey1302/agndm/models/Alibaba-NLP-gte-base-en-v1.5
+  nomic_embed_text_v1_5: /software/projects/pawsey1302/agndm/models/nomic-ai-nomic-embed-text-v1.5
+  scincl: /software/projects/pawsey1302/agndm/models/malteos-scincl
+  specter2_proximity: /software/projects/pawsey1302/agndm/models/allenai-specter2-base
+  matscibert: /software/projects/pawsey1302/agndm/models/m3rg-iitd-matscibert-ced9d8f5
+  materialsbert: /software/projects/pawsey1302/agndm/models/pranav-s-MaterialsBERT-8a7378e9
+  lfm25_encoder_230m: /software/projects/pawsey1302/agndm/models/LiquidAI-LFM2.5-Encoder-230M-0b649ad0
+model_attention_implementations:
+  nomic_embed_text_v1_5: eager
+model_adapter_paths:
+  specter2_proximity: /software/projects/pawsey1302/agndm/models/allenai-specter2-proximity-adapter
+tasks:
+  gvrh: {matbench_name: matbench_log_gvrh, task_type: regression}
+  kvrh: {matbench_name: matbench_log_kvrh, task_type: regression}
+  dielectric: {matbench_name: matbench_dielectric, task_type: regression}
+  phonons: {matbench_name: matbench_phonons, task_type: regression}
+  perovskites: {matbench_name: matbench_perovskites, task_type: regression}
+  jdft2d: {matbench_name: matbench_jdft2d, task_type: regression}
+  form_energy: {matbench_name: matbench_mp_e_form, task_type: regression}
+  bandgap: {matbench_name: matbench_mp_gap, task_type: regression}
+  is_metal: {matbench_name: matbench_mp_is_metal, task_type: classification}
+compact_structure:
+  mat2seq_official_repo: /software/projects/pawsey1302/agndm/src/Mat2Seq-207079f16742
+train:
+  seed: 42
+  max_length: 512
+  num_train_epochs: 30
+  learning_rate: 1.0e-3
+  per_device_train_batch_size: 64
+  per_device_eval_batch_size: 128
+  gradient_accumulation_steps: 1
+  validation_fraction: 0.1
+  early_stopping_patience: 3
+  logging_steps: 50
+  gradient_checkpointing: false
+  attn_implementation: sdpa
+  save_only_model: true
+  probe_mode: masked_mean_linear

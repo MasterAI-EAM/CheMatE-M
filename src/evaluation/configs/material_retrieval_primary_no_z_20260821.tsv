@@ -1,0 +1,5 @@
+# key	records_rel	benchmark	task	left_label	right_label	paper_pools
+clac_jarvis	clac_jarvis	CLaC	CLaC-JARVIS	mat2seq	narrative	true
+mattext_slices	mattext/slices	MatText	MatText-SLICES	mat2seq	slices	false
+mattext_cif_p1	mattext/cif_p1	MatText	MatText-CIF-P1	mat2seq	cif_p1	false
+mattext_local_env	mattext/local_env	MatText	MatText-local-env	mat2seq	local_env	false

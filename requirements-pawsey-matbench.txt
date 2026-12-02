@@ -1,0 +1,15 @@
+# ARM64 Matbench evaluation layer for the NGC PyTorch 25.06 container.
+# Core torch/transformers packages are inherited from the container and the
+# base Pawsey requirements; these versions reproduce the working CSCS eval env.
+-r requirements-pawsey.txt
+# Install matbench==0.6 separately with --no-deps: its package metadata pins
+# obsolete matminer==0.7.4, while the repository's verified environment used
+# matbench 0.6 successfully with the versions below.
+# Keep the NGC 25.06 binary ABI: its PyTorch extensions were built against
+# NumPy 1.x, so newer NumPy 2.x wheels emit an ABI failure at torch import.
+numpy==1.26.4
+scipy==1.15.3
+monty==2026.5.18
+pymatgen==2026.5.4
+bibtexparser==1.4.4
+pymongo>=4.5,<5
